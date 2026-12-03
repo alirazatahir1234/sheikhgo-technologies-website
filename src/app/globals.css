@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary-teal: #1dbf9f;
+    --color-dark-teal: #0e3a45;
+    --color-deep-bg: #071b22;
+    --color-secondary-accent: #35d6b2;
+    --color-muted-text: #a7bec0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color: #ffffff;
+    background-color: #071b22;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply antialiased bg-brand-deep text-white selection:bg-brand-teal/30 selection:text-white overflow-x-hidden;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-teal;
+  }
+}
+
+@layer components {
+  .container-wide {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass-panel {
+    @apply rounded-3xl border border-white/10 bg-[#0E3A45]/45 backdrop-blur-xl shadow-card;
+  }
+
+  .glass-card {
+    @apply relative overflow-hidden rounded-3xl border border-brand-teal/15 bg-gradient-to-b from-[#0E3A45]/60 to-[#071B22]/90 backdrop-blur-xl shadow-card transition-all duration-300 hover:border-brand-teal/50 hover:shadow-elevated;
+  }
+
+  .glow-border {
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+      0 0 0 1px rgba(29, 191, 159, 0.18),
+      0 18px 40px -12px rgba(0, 0, 0, 0.65);
+  }
+
+  .text-gradient-teal {
+    @apply bg-gradient-to-r from-white via-brand-accent to-brand-teal bg-clip-text text-transparent;
+  }
+
+  .bg-grid-pattern {
+    background-size: 48px 48px;
+    background-image:
+      linear-gradient(to right, rgba(29, 191, 159, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(29, 191, 159, 0.06) 1px, transparent 1px);
+  }
+
+  .bg-dot-pattern {
+    background-image: radial-gradient(rgba(53, 214, 178, 0.18) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-teal to-brand-accent px-6 py-3.5 text-sm font-semibold text-[#071B22] shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-brand-teal/30 bg-[#0E3A45]/50 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-teal hover:bg-[#0E3A45]/80 hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-teal/70 hover:bg-brand-teal/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-teal/35 bg-brand-teal/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-accent backdrop-blur-sm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
